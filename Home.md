@@ -14,14 +14,16 @@ Doc-Serve is a monorepo containing three packages:
 
 ## Features
 
-- **Hybrid Search**: Combines semantic meaning (Vector) with exact keyword matching (BM25)
-- **Semantic Search**: Natural language queries using OpenAI embeddings
-- **Keyword Search**: Precise term matching for technical documentation
-- **Vector Store**: ChromaDB for efficient similarity search
-- **Context-Aware Chunking**: Intelligent document splitting with overlap
-- **REST API**: Full OpenAPI-documented REST interface
-- **CLI Tool**: Comprehensive command-line management
-- **Claude Integration**: Native Claude Code skill for AI workflows
+- **🔍 Hybrid Search**: Combines semantic meaning (Vector) with exact keyword matching (BM25)
+- **🧠 Semantic Search**: Natural language queries using OpenAI embeddings
+- **🔤 Keyword Search (BM25)**: Precise term matching for technical documentation, error codes, and function names
+- **⚖️ Alpha Weighting**: Tunable balance between semantic and keyword search (0.0-1.0)
+- **📊 Scoring Transparency**: Individual vector_score and bm25_score in results
+- **🗄️ Vector Store**: ChromaDB for efficient similarity search
+- **📄 Context-Aware Chunking**: Intelligent document splitting with overlap
+- **🌐 REST API**: Full OpenAPI-documented REST interface
+- **💻 CLI Tool**: Comprehensive command-line management with rich output
+- **🤖 Claude Integration**: Native Claude Code skill for AI workflows
 
 ## Quick Start
 
@@ -82,11 +84,41 @@ task status
 # Index documents
 task index -- /path/to/documents
 
-# Query the index
-task query -- "how to configure authentication"
+# Query with different search modes
+task query -- "how to configure authentication"           # Hybrid (default)
+task query -- "error code 404" --mode bm25               # Keyword search
+task query -- "authentication flow" --mode hybrid --alpha 0.8  # Weighted hybrid
 
 # Reset the index
 task reset
+```
+
+## Search Modes
+
+Doc-Serve supports three powerful search modes:
+
+| Mode | Description | Use Case | Example |
+|------|-------------|----------|---------|
+| **Hybrid** (default) | Combines semantic and keyword search | General queries, best balance | `task query "api authentication"` |
+| **Vector** | Pure semantic similarity | Conceptual questions | `task query "how authentication works"` |
+| **BM25** | Pure keyword matching | Function names, error codes | `task query "AuthenticationError" --mode bm25` |
+
+### Alpha Weighting
+
+Control the balance between semantic and keyword search:
+- `alpha = 1.0`: Pure semantic search (100% vector)
+- `alpha = 0.5`: Balanced hybrid (50% vector, 50% BM25) - **recommended default**
+- `alpha = 0.0`: Pure keyword search (100% BM25)
+
+```bash
+# Pure semantic search
+task query "authentication" --mode hybrid --alpha 1.0
+
+# Balanced hybrid (default)
+task query "authentication" --mode hybrid --alpha 0.5
+
+# Pure keyword search
+task query "authentication" --mode hybrid --alpha 0.0
 ```
 
 ## Task Commands
