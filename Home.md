@@ -21,6 +21,8 @@ Doc-Serve is a monorepo containing three packages:
 - **📊 Scoring Transparency**: Individual vector_score and bm25_score in results
 - **🗄️ Vector Store**: ChromaDB for efficient similarity search
 - **📄 Context-Aware Chunking**: Intelligent document splitting with overlap
+- **💻 Multi-Instance Architecture**: Per-project isolation with auto-port allocation (NEW)
+- **🖥️ Code Indexing**: AST-aware chunking for 9+ languages including C# (NEW)
 - **🌐 REST API**: Full OpenAPI-documented REST interface
 - **💻 CLI Tool**: Comprehensive command-line management with rich output
 - **🤖 Claude Integration**: Native Claude Code skill for AI workflows
@@ -60,7 +62,25 @@ cp doc-serve-server/.env.example doc-serve-server/.env
 # ANTHROPIC_API_KEY=sk-ant-your-anthropic-key
 ```
 
-### Running
+### Running (Multi-Instance Mode - Recommended)
+
+```bash
+# Initialize project for doc-serve (creates .claude/doc-serve/)
+doc-svr-ctl init
+
+# Start server with auto-port allocation
+doc-svr-ctl start --daemon
+
+# Check server status
+doc-svr-ctl status
+
+# List all running instances
+doc-svr-ctl list
+```
+
+The server starts on an automatically assigned port. The actual port is written to `.claude/doc-serve/runtime.json`.
+
+### Running (Legacy Single-Instance Mode)
 
 ```bash
 # Start development server
@@ -172,11 +192,32 @@ doc-serve/
 
 ## Documentation
 
-- [User Guide](docs/USER_GUIDE.md) - How to use Doc-Serve
-- [Developer Guide](docs/DEVELOPERS_GUIDE.md) - Setup and contribution guide
-- [API Reference](doc-serve-skill/doc-serve/references/api_reference.md) - Full API documentation
-- [Product Roadmap](docs/roadmaps/product-roadmap.md) - Future plans and features
-- [Spec Mapping](docs/spec_mapping.md) - Mapping of specs to features
+### Core Guides
+- [[User-Guide]] - How to use Doc-Serve
+- [[Developer-Guide]] - Setup and contribution guide
+- [[Quick-Start]] - Get started quickly
+
+### Feature Documentation
+- [[Multi-Instance-Architecture-Spec]] - Per-project isolation with auto-port (Feature 109)
+- [[Multi-Instance-Architecture-Quickstart]] - Multi-instance quickstart guide
+- [[CSharp-Language-Support-Spec]] - C# code indexing (Feature 110)
+- [[Skill-Auto-Discovery-Spec]] - Skill instance discovery (Feature 111)
+
+### Agent Skill Documentation
+- [[Agent-Skill-Definition]] - Claude Code skill definition
+- [[Agent-Skill-API-Reference]] - Full API documentation
+- [[Agent-Skill-BM25-Search-Guide]] - BM25 search guide
+- [[Agent-Skill-Vector-Search-Guide]] - Vector search guide
+- [[Agent-Skill-Hybrid-Search-Guide]] - Hybrid search guide
+- [[Agent-Skill-Server-Discovery-Guide]] - Server discovery guide
+- [[Agent-Skill-Integration-Guide]] - Integration guide
+- [[Agent-Skill-Troubleshooting-Guide]] - Troubleshooting guide
+
+### Roadmap & Specs
+- [[Product-Roadmap]] - Future plans and features
+- [[Specification-Mapping]] - Mapping of specs to features
+- [[BM25-Hybrid-Retrieval-Spec]] - BM25 hybrid retrieval specification
+- [[BM25-Hybrid-Retrieval-Tasks]] - BM25 implementation tasks
 
 
 ## Technology Stack

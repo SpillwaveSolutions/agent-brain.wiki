@@ -15,16 +15,16 @@ This guide covers how to use Doc-Serve for document indexing and semantic search
 
 ## Core Concepts
 
-Doc-Serve is a RAG (Retrieval-Augmented Generation) system. It works in three phases:
-1. **Indexing**: It reads your documents, splits them into semantic chunks, and generates vector embeddings.
-2. **Storage**: Chunks and embeddings are stored in a ChromaDB vector database.
-3. **Retrieval**: When you query, it finds the most similar chunks based on semantic meaning, not just keyword matches.
+Doc-Serve is a RAG (Retrieval-Augmented Generation) system that can index and search across both documentation and source code. It works in three phases:
+1. **Indexing**: It reads your documents and/or source code, splits them into semantic chunks using context-aware algorithms, and generates vector embeddings.
+2. **Storage**: Chunks and embeddings are stored in a ChromaDB vector database with metadata for filtering.
+3. **Retrieval**: When you query, it finds the most similar chunks based on semantic meaning, with support for cross-reference searches across docs and code.
 
 ## Server Management
 
 The Doc-Serve server must be running to handle indexing and query requests.
 
-### Starting the Server
+### Starting the Server (Legacy Mode)
 ```bash
 doc-serve
 ```
@@ -39,19 +39,131 @@ Use the management tool to check if the server is responsive:
 doc-svr-ctl status
 ```
 
-## Indexing Documents
+---
 
-Before you can query, you must index one or more folders containing your documentation.
+## Multi-Instance Mode
 
-### Basic Indexing
+Multi-instance mode allows running separate doc-serve instances for different projects with fully isolated indexes and automatic port allocation. This is the recommended approach for working on multiple projects.
+
+### Initializing a Project
+
+Before using multi-instance mode, initialize the project:
+
+```bash
+cd /path/to/my-project
+doc-svr-ctl init
+```
+
+This creates a `.claude/doc-serve/` directory with a `config.json` file. The state directory stores all project-specific data including indexes, logs, and runtime state.
+
+### Starting the Server (Multi-Instance)
+
+Start a project-specific server with automatic port allocation:
+
+```bash
+doc-svr-ctl start --daemon
+```
+
+The server starts on an automatically assigned port (no conflicts with other projects). The actual port is written to `.claude/doc-serve/runtime.json`.
+
+### Stopping the Server
+
+```bash
+doc-svr-ctl stop
+```
+
+This gracefully shuts down the server and cleans up runtime artifacts.
+
+### Listing Running Instances
+
+To see all running doc-serve instances across all projects:
+
+```bash
+doc-svr-ctl list
+```
+
+Example output:
+```
+project-a: http://127.0.0.1:49321 (project mode)
+project-b: http://127.0.0.1:49322 (project mode)
+```
+
+### Runtime Discovery
+
+The runtime state is stored in `.claude/doc-serve/runtime.json`:
+
+```json
+{
+  "mode": "project",
+  "port": 49321,
+  "base_url": "http://127.0.0.1:49321",
+  "pid": 12345,
+  "instance_id": "abc123",
+  "project_id": "my-project",
+  "started_at": "2026-01-27T10:30:00Z"
+}
+```
+
+Agents and skills can read this file to discover the running server for the current project.
+
+### Working from Subdirectories
+
+Doc-serve automatically resolves the project root from any subdirectory:
+
+```bash
+cd /path/to/my-project/src/deep/nested
+doc-svr-ctl status
+# → Finds server for /path/to/my-project
+```
+
+### Multiple Projects Simultaneously
+
+Each project gets its own isolated server:
+
+```bash
+# Terminal 1
+cd /path/to/project-a && doc-svr-ctl start --daemon
+# → Started on port 49321
+
+# Terminal 2
+cd /path/to/project-b && doc-svr-ctl start --daemon
+# → Started on port 49322 (no conflict)
+```
+
+### Configuration Precedence
+
+Settings are resolved in this order (first wins):
+1. Command-line flags
+2. Environment variables (e.g., `DOC_SERVE_STATE_DIR`)
+3. Project config (`.claude/doc-serve/config.json`)
+4. Global config (`~/.doc-serve/config.json`)
+5. Built-in defaults
+
+## Indexing Documents and Code
+
+Doc-Serve can index both documentation and source code for unified search capabilities.
+
+### Index Documentation Only (Default)
 ```bash
 doc-svr-ctl index /path/to/your/docs
 ```
 
+### Index Code + Documentation
+```bash
+doc-svr-ctl index /path/to/your/project --include-code
+```
+
 ### Advanced Indexing Options
+**General Options:**
 - `--recursive` / `--no-recursive`: Whether to scan subdirectories (default: true).
 - `--chunk-size`: Size of text chunks in tokens (default: 512).
 - `--overlap`: Overlap between chunks (default: 50).
+
+**Code-Specific Options:**
+- `--include-code`: Include source code files alongside documentation.
+- `--languages`: Comma-separated list of programming languages to index (e.g., `python,typescript`).
+- `--code-strategy`: Chunking strategy for code (`ast_aware` or `text_based`, default: `ast_aware`).
+- `--generate-summaries`: Generate LLM summaries for code chunks to improve semantic search.
 
 ### Resetting the Index
 If you want to start over and clear all indexed data:
@@ -81,6 +193,49 @@ doc-svr-ctl query "how do I configure the system?"
 - `--threshold F`: Minimum similarity score between 0.0 and 1.0 (default: 0.7).
 - `--alpha F`: In hybrid mode, weight between vector and bm25. `1.0` is pure vector, `0.0` is pure bm25 (default: 0.5).
 - `--scores`: Display individual vector and BM25 scores for each result.
+
+### Code-Aware Search (with Code Ingestion)
+
+When code is indexed alongside documentation, you can perform powerful cross-reference searches:
+
+#### Filtering by Source Type
+```bash
+# Search documentation only
+doc-svr-ctl query "API usage examples" --source-types doc
+
+# Search code only
+doc-svr-ctl query "database connection" --source-types code
+
+# Search both (default)
+doc-svr-ctl query "authentication implementation"
+```
+
+#### Filtering by Programming Language
+```bash
+# Search Python code only
+doc-svr-ctl query "error handling" --languages python
+
+# Search multiple languages
+doc-svr-ctl query "API endpoints" --languages python,typescript
+
+# Combine filters
+doc-svr-ctl query "data validation" --source-types code --languages javascript
+```
+
+#### Supported Languages
+Doc-Serve supports AST-aware chunking for: **Python, TypeScript, JavaScript, Java, Go, Rust, C, C++, C#**.
+
+**C# Support Details:**
+- File extensions: `.cs`, `.csx` (C# scripts)
+- AST-aware parsing at class, method, interface, and property boundaries
+- Extracts XML documentation comments (`/// <summary>`)
+- Filter queries with `--languages csharp`
+
+#### AST Metadata
+When using AST-aware chunking, search results include:
+- `symbol_name`: The name of the function or class.
+- `symbol_kind`: The type of symbol (e.g., `function_definition`, `class_declaration`).
+- `start_line` / `end_line`: Precise line numbers in the source file.
 
 ### Programmatic Output
 Use the `--json` flag to get raw data for piping into other tools like `jq`:

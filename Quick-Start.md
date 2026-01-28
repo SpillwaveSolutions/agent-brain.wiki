@@ -29,21 +29,53 @@ cp .env.example .env
 
 ## 3. Launch the Server
 
-Start the Doc-Serve API server:
+### Option A: Multi-Instance Mode (Recommended)
+
+Initialize and start a project-specific server with auto-port allocation:
 
 ```bash
-# From any directory
+cd /path/to/your/project
+doc-svr-ctl init      # Creates .claude/doc-serve/ directory
+doc-svr-ctl start --daemon   # Starts server with auto-assigned port
+```
+
+The server runs in the background with isolated indexes for this project.
+
+### Option B: Legacy Single-Instance Mode
+
+Start the Doc-Serve API server directly:
+
+```bash
 doc-serve
 ```
 *Keep this terminal open or run in the background with `doc-serve &`.*
 
-## 4. Index Documents
+## 4. Index Documents and Code
 
-Use the CLI tool to index a folder of documents (Markdown, TXT, PDF, etc.):
+Doc-Serve can index both documentation and source code for unified search:
 
+### Index Documentation Only (Default)
 ```bash
-# Example: Index the coffee brewing test docs
-doc-svr-ctl index ./e2e/fixtures/test_docs/coffee_brewing
+# Index documentation files (Markdown, TXT, PDF, etc.)
+doc-svr-ctl index ./docs
+```
+
+### Index Code + Documentation (Recommended)
+```bash
+# Index both documentation and source code files
+doc-svr-ctl index ./my-project --include-code
+```
+
+### Advanced Indexing Options
+```bash
+# Index specific programming languages
+doc-svr-ctl index ./src --include-code --languages python,typescript
+
+# Use AST-aware chunking for better code understanding
+doc-svr-ctl index ./src --include-code --code-strategy ast_aware
+
+# Generate LLM summaries for code chunks (improves semantic search)
+doc-svr-ctl index ./src --include-code --generate-summaries
 ```
 
 Check the status to ensure indexing is complete:
@@ -82,14 +114,54 @@ doc-svr-ctl query "brewing methods" --mode hybrid --scores
 doc-svr-ctl query "coffee temperature" --top-k 10 --threshold 0.3
 ```
 
+### Code-Aware Search (with Code Ingestion)
+
+When code is indexed, you can perform cross-reference searches with AST-aware metadata:
+
+```bash
+# Search across both documentation and code
+doc-svr-ctl query "authentication implementation"
+
+# Filter results by source type
+doc-svr-ctl query "API endpoints" --source-types code      # Code only
+doc-svr-ctl query "API usage" --source-types doc           # Docs only
+
+# Filter by programming language
+doc-svr-ctl query "database connection" --languages python,typescript
+
+# Combine filters for precise results
+doc-svr-ctl query "error handling" --source-types code --languages go
+
+# Search by specific function or class name (BM25 recommended for identifiers)
+doc-svr-ctl query "authenticate_user" --mode bm25 --source-types code
+```
+
+### Supported Languages
+Doc-Serve supports AST-aware code ingestion for: **Python, TypeScript, JavaScript, Java, Go, Rust, C, C++, C#**. Other languages are supported via intelligent text-based chunking.
+
+**C# Support:** Files with `.cs` and `.csx` extensions are parsed with AST-aware chunking, extracting classes, methods, interfaces, and XML documentation comments.
+
 ## Common Commands Summary
+
+### Multi-Instance Commands (Recommended)
 
 | Task | Command |
 |------|---------|
-| **Start Server** | `doc-serve` |
+| **Initialize Project** | `doc-svr-ctl init` |
+| **Start Server** | `doc-svr-ctl start --daemon` |
+| **Stop Server** | `doc-svr-ctl stop` |
+| **List All Instances** | `doc-svr-ctl list` |
 | **Check Status** | `doc-svr-ctl status` |
-| **Index Folder** | `doc-svr-ctl index /path/to/docs` |
+
+### Data Commands
+
+| Task | Command |
+|------|---------|
+| **Index Docs Only** | `doc-svr-ctl index /path/to/docs` |
+| **Index Code + Docs** | `doc-svr-ctl index /path --include-code` |
 | **Semantic Search** | `doc-svr-ctl query "your question"` |
 | **Keyword Search** | `doc-svr-ctl query "keyword" --mode bm25` |
 | **Hybrid Search** | `doc-svr-ctl query "question" --mode hybrid --alpha 0.5` |
+| **Filter by Source** | `doc-svr-ctl query "term" --source-types code` |
+| **Filter by Language** | `doc-svr-ctl query "term" --languages python,csharp` |
 | **Reset Index** | `doc-svr-ctl reset --yes` |
