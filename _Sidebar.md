@@ -17,10 +17,16 @@
 - [[Design-Storage-Architecture]]
 - [[Design-Class-Diagrams]]
 
-### Search
+### Search Guides
 - [[GraphRAG-Guide]]
 - [[Agent-Skill-Hybrid-Search-Guide]]
 - [[Agent-Skill-Graph-Search-Guide]]
+- [[Agent-Skill-Vector-Search-Guide]]
+- [[Agent-Skill-BM25-Search-Guide]]
+
+### Provider Config
+- [[Agent-Skill-Provider-Configuration]]
+- [[Pluggable-Providers-Quickstart]]
 
 ### Deployment
 - [[Deployment-Guide]]
@@ -30,7 +36,41 @@
 - [[API-Reference]]
 - [[Plugin-Guide]]
 
+---
+
+### Plugin Commands
+
+**Search**
+- [[Command-Search]]
+- [[Command-Hybrid]]
+- [[Command-Vector]]
+- [[Command-BM25]]
+- [[Command-Graph]]
+- [[Command-Multi]]
+
+**Server**
+- [[Command-Start]]
+- [[Command-Stop]]
+- [[Command-Status]]
+- [[Command-Index]]
+
+**Setup**
+- [[Command-Init]]
+- [[Command-Setup]]
+- [[Command-Config]]
+- [[Command-Providers]]
+
+---
+
+### Plugin Agents
+- [[Agent-Search-Assistant]]
+- [[Agent-Setup-Assistant]]
+- [[Agent-Research-Assistant]]
+
+---
+
 ### Features
+- [[Pluggable-Providers-Spec]]
 - [[GraphRAG-Integration-Spec]]
 - [[Agent-Brain-Plugin-Spec]]
 - [[Multi-Instance-Architecture-Spec]]

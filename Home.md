@@ -11,7 +11,7 @@ Agent Brain is a monorepo containing four packages:
 | **agent-brain-server** | FastAPI REST API for document indexing and semantic search |
 | **agent-brain-cli** | Command-line interface for managing the server |
 | **agent-brain-skill** | Claude Code skill for AI-powered documentation queries |
-| **agent-brain-plugin** | Claude Code plugin with 15 commands, 2 agents, and 2 skills |
+| **agent-brain-plugin** | Claude Code plugin with 24 commands, 3 agents, and 2 skills |
 
 ## Key Features
 
@@ -21,6 +21,11 @@ Agent Brain is a monorepo containing four packages:
 - **Multi-Mode Search**: VECTOR, BM25, HYBRID, GRAPH, and MULTI (RRF fusion)
 - **AST-Aware Code Indexing**: 9+ languages with tree-sitter parsing
 
+### Pluggable Providers (NEW)
+- **Embedding Providers**: OpenAI, Ollama, Cohere
+- **Summarization Providers**: Anthropic, OpenAI, Gemini, Grok, Ollama
+- **Fully Local Mode**: Run completely offline with Ollama
+
 ### Architecture
 - **Multi-Instance Architecture**: Per-project isolation with automatic port allocation
 - **Singleton Services**: Shared service instances for efficiency
@@ -28,7 +33,7 @@ Agent Brain is a monorepo containing four packages:
 
 ### Integration
 - **REST API**: Full OpenAPI-documented REST interface
-- **Claude Code Plugin**: 15 commands for complete workflow integration
+- **Claude Code Plugin**: 24 commands for complete workflow integration
 - **Knowledge Agents**: Specialized agents for research tasks
 
 ## Quick Start
@@ -102,6 +107,12 @@ agent-brain query "what uses UserService" --mode graph
 - [[Agent-Skill-Hybrid-Search-Guide]] - Hybrid search
 - [[Agent-Skill-Graph-Search-Guide]] - GraphRAG search
 
+### Provider Configuration
+- [[Agent-Skill-Provider-Configuration]] - Configure embedding and summarization providers
+- [[Agent-Skill-Installation-Guide]] - Installation and setup
+- [[Agent-Skill-Interactive-Setup]] - Interactive setup guide
+- [[Agent-Skill-Version-Management]] - Version management
+
 ### Plugin & Skill
 - [[Plugin-Guide]] - Complete plugin documentation
 - [[Plugin-README]] - Plugin installation guide
@@ -110,9 +121,73 @@ agent-brain query "what uses UserService" --mode graph
 - [[Agent-Skill-Server-Discovery-Guide]] - Server auto-discovery
 - [[Agent-Skill-Troubleshooting-Guide]] - Troubleshooting guide
 
-### Feature Specifications
+---
 
-#### Feature 109 - Multi-Instance Architecture
+## Plugin Commands
+
+### Search Commands
+| Command | Description |
+|---------|-------------|
+| [[Command-Search]] | Multi-mode search with automatic mode selection |
+| [[Command-Semantic]] | Pure vector/semantic search |
+| [[Command-Keyword]] | Alias for BM25 keyword search |
+| [[Command-BM25]] | BM25 keyword search |
+| [[Command-Vector]] | Vector (semantic) search |
+| [[Command-Hybrid]] | Hybrid search (BM25 + Vector) |
+| [[Command-Graph]] | GraphRAG knowledge graph search |
+| [[Command-Multi]] | Multi-mode RRF fusion search |
+
+### Server Management Commands
+| Command | Description |
+|---------|-------------|
+| [[Command-Start]] | Start the Agent Brain server |
+| [[Command-Stop]] | Stop the running server |
+| [[Command-Status]] | Check server status |
+| [[Command-List]] | List running Agent Brain instances |
+| [[Command-Index]] | Index documents or code |
+| [[Command-Reset]] | Reset/clear the index |
+
+### Setup & Configuration Commands
+| Command | Description |
+|---------|-------------|
+| [[Command-Init]] | Initialize project for Agent Brain |
+| [[Command-Install]] | Install Agent Brain CLI |
+| [[Command-Setup]] | Interactive setup wizard |
+| [[Command-Config]] | Configure settings |
+| [[Command-Verify]] | Verify configuration |
+| [[Command-Help]] | Show help |
+| [[Command-Version]] | Show version information |
+
+### Provider Configuration Commands
+| Command | Description |
+|---------|-------------|
+| [[Command-Providers]] | List and configure providers |
+| [[Command-Embeddings]] | Configure embedding provider |
+| [[Command-Summarizer]] | Configure summarization provider |
+
+---
+
+## Plugin Agents
+
+| Agent | Description |
+|-------|-------------|
+| [[Agent-Search-Assistant]] | Intelligent search assistant for complex queries |
+| [[Agent-Setup-Assistant]] | Guided setup and configuration assistant |
+| [[Agent-Research-Assistant]] | Research assistant for deep exploration |
+
+---
+
+## Feature Specifications
+
+### Feature 103 - Pluggable Providers (NEW)
+- [[Pluggable-Providers-Spec]] - Pluggable provider specification
+- [[Pluggable-Providers-Plan]] - Implementation plan
+- [[Pluggable-Providers-Tasks]] - Implementation tasks
+- [[Pluggable-Providers-Quickstart]] - Provider quickstart guide
+- [[Pluggable-Providers-Research]] - Research notes
+- [[Pluggable-Providers-Data-Model]] - Data model
+
+### Feature 109 - Multi-Instance Architecture
 - [[Multi-Instance-Architecture-Spec]] - Per-project isolation specification
 - [[Multi-Instance-Architecture-Plan]] - Implementation plan
 - [[Multi-Instance-Architecture-Tasks]] - Implementation tasks
@@ -120,7 +195,7 @@ agent-brain query "what uses UserService" --mode graph
 - [[Multi-Instance-Architecture-Research]] - Research notes
 - [[Multi-Instance-Architecture-Data-Model]] - Data model
 
-#### Feature 113 - GraphRAG Integration
+### Feature 113 - GraphRAG Integration
 - [[GraphRAG-Integration-Spec]] - Knowledge graph integration specification
 - [[GraphRAG-Integration-Plan]] - Implementation plan
 - [[GraphRAG-Integration-Tasks]] - Implementation tasks
@@ -128,7 +203,7 @@ agent-brain query "what uses UserService" --mode graph
 - [[GraphRAG-Integration-Research]] - Research notes
 - [[GraphRAG-Integration-Data-Model]] - Data model
 
-#### Feature 114 - Agent Brain Plugin
+### Feature 114 - Agent Brain Plugin
 - [[Agent-Brain-Plugin-Spec]] - Plugin specification
 - [[Agent-Brain-Plugin-Plan]] - Implementation plan
 - [[Agent-Brain-Plugin-Tasks]] - Implementation tasks
@@ -146,6 +221,8 @@ agent-brain query "what uses UserService" --mode graph
 - [[Migration-Guide]] - Migration from doc-serve to Agent Brain
 - [[Original-Specification]] - Original project specification
 
+---
+
 ## Search Modes
 
 | Mode | Algorithm | Best For |
@@ -156,14 +233,32 @@ agent-brain query "what uses UserService" --mode graph
 | `GRAPH` | Knowledge graph traversal | Entity relationships |
 | `MULTI` | RRF over all modes | Maximum recall |
 
+## Supported Providers
+
+### Embedding Providers
+| Provider | Models | Local |
+|----------|--------|-------|
+| OpenAI | text-embedding-3-large, text-embedding-3-small | No |
+| Ollama | nomic-embed-text, mxbai-embed-large | Yes |
+| Cohere | embed-english-v3.0, embed-multilingual-v3.0 | No |
+
+### Summarization Providers
+| Provider | Models | Local |
+|----------|--------|-------|
+| Anthropic | claude-haiku-4-5-20251001, claude-sonnet-4-5-20250514 | No |
+| OpenAI | gpt-5, gpt-5-mini | No |
+| Gemini | gemini-3-flash, gemini-3-pro | No |
+| Grok | grok-4, grok-4-fast | No |
+| Ollama | llama4:scout, mistral-small3.2, qwen3-coder | Yes |
+
 ## Technology Stack
 
 - **Server**: FastAPI + Uvicorn
 - **Vector Store**: ChromaDB (HNSW, cosine similarity)
 - **BM25 Index**: LlamaIndex BM25Retriever
 - **Graph Store**: SimplePropertyGraphStore / Kuzu
-- **Embeddings**: OpenAI text-embedding-3-large (3072 dimensions)
-- **Summarization**: Claude Haiku
+- **Embeddings**: OpenAI text-embedding-3-large (3072 dimensions) or Ollama
+- **Summarization**: Claude Haiku or Ollama
 - **AST Parsing**: tree-sitter (9+ languages)
 - **CLI**: Click + Rich
 - **Build System**: Poetry
