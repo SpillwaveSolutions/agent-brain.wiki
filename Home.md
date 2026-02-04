@@ -20,10 +20,10 @@ Agent Brain is a monorepo containing four packages:
 
 ## Key Features
 
-<img width="1815" height="1045" alt="image" src="https://github.com/user-attachments/assets/eee77ecc-7334-4324-ba7c-c64b501baf52" />
-<img width="1468" height="1075" alt="image" src="https://github.com/user-attachments/assets/a95a0493-c70d-4ce9-ada2-6f94ae00deb4" />
-<img width="1824" height="1051" alt="image" src="https://github.com/user-attachments/assets/a5978c9a-a987-448f-a5f3-3e1a636e2752" />
-<img width="1865" height="1045" alt="image" src="https://github.com/user-attachments/assets/aa1e9e20-acab-42b8-8cfc-cbedb1240a77" />
+![alt](https://github.com/user-attachments/assets/eee77ecc-7334-4324-ba7c-c64b501baf52)
+![alt](https://github.com/user-attachments/assets/a95a0493-c70d-4ce9-ada2-6f94ae00deb4)
+![alt](https://github.com/user-attachments/assets/a5978c9a-a987-448f-a5f3-3e1a636e2752)
+![alt](https://github.com/user-attachments/assets/aa1e9e20-acab-42b8-8cfc-cbedb1240a77)
 <img width="1865" height="1045" alt="image" src="https://github.com/user-attachments/assets/4280bb11-bd66-43fd-94dc-a112ebf5914e" />
 <img width="1865" height="1045" alt="image" src="https://github.com/user-attachments/assets/c913b3a5-80f9-46bc-ae63-2a08456ded4f" />
 <img width="1865" height="1045" alt="image" src="https://github.com/user-attachments/assets/8229ca70-d03c-433b-9a29-c74cd718d60a" />
