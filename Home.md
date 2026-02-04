@@ -1,4 +1,5 @@
-<img width="1399" height="1081" alt="image" src="https://github.com/user-attachments/assets/214e90f7-bb6c-40c4-a57d-1ef8f10c757f" />
+
+![Agent Brain, Intelligent Memory for AI Coding Agents](https://github.com/user-attachments/assets/214e90f7-bb6c-40c4-a57d-1ef8f10c757f)
 
 ---
 
