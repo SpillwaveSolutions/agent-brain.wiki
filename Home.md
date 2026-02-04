@@ -7,6 +7,8 @@
 
 A production-grade RAG (Retrieval-Augmented Generation) document indexing and semantic search system designed for AI agents and applications.
 
+Setup takes approximately five minutes. Install the plugin, run /agent-brain-install, and follow the guided workflow to complete the configuration. If you already have Ollama installed or API keys for OpenAI, Gemini, Grok, or Anthropic, then this is a five-minute setup. 
+
 ## Overview
 
 Agent Brain is a monorepo containing four packages:
