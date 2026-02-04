@@ -24,16 +24,17 @@ Agent Brain is a monorepo containing four packages:
 ![alt](https://github.com/user-attachments/assets/a95a0493-c70d-4ce9-ada2-6f94ae00deb4)
 ![alt](https://github.com/user-attachments/assets/a5978c9a-a987-448f-a5f3-3e1a636e2752)
 ![alt](https://github.com/user-attachments/assets/aa1e9e20-acab-42b8-8cfc-cbedb1240a77)
-<img width="1865" height="1045" alt="image" src="https://github.com/user-attachments/assets/4280bb11-bd66-43fd-94dc-a112ebf5914e" />
-<img width="1865" height="1045" alt="image" src="https://github.com/user-attachments/assets/c913b3a5-80f9-46bc-ae63-2a08456ded4f" />
-<img width="1865" height="1045" alt="image" src="https://github.com/user-attachments/assets/8229ca70-d03c-433b-9a29-c74cd718d60a" />
-<img width="1865" height="1045" alt="image" src="https://github.com/user-attachments/assets/5cea240e-7604-4929-bcfe-9a12a96ffdb2" />
-<img width="1865" height="1045" alt="image" src="https://github.com/user-attachments/assets/f44473a5-7c96-45ed-bc12-4bd1cc18f335" />
-<img width="1865" height="1045" alt="image" src="https://github.com/user-attachments/assets/36bba301-c620-4d8b-9924-7c65f042e0eb" />
-<img width="1865" height="1045" alt="image" src="https://github.com/user-attachments/assets/e2aeb891-cfe7-412b-a239-08d801f5eaaa" />
-<img width="1865" height="1045" alt="image" src="https://github.com/user-attachments/assets/425ea7d6-548a-4f17-abdd-ba1cb4d047c6" />
-<img width="1865" height="1045" alt="image" src="https://github.com/user-attachments/assets/94fb8bee-afb7-413f-8db1-1209d32ea1aa" />
-<img width="1865" height="1045" alt="image" src="https://github.com/user-attachments/assets/91302634-a074-47e0-bed8-e60387fa3394" />
+![image](https://github.com/user-attachments/assets/4280bb11-bd66-43fd-94dc-a112ebf5914e)
+![image](https://github.com/user-attachments/assets/c913b3a5-80f9-46bc-ae63-2a08456ded4f)
+![image](https://github.com/user-attachments/assets/8229ca70-d03c-433b-9a29-c74cd718d60a)
+![image](https://github.com/user-attachments/assets/5cea240e-7604-4929-bcfe-9a12a96ffdb2)
+![image](https://github.com/user-attachments/assets/f44473a5-7c96-45ed-bc12-4bd1cc18f335)
+![image](https://github.com/user-attachments/assets/36bba301-c620-4d8b-9924-7c65f042e0eb)
+![image](https://github.com/user-attachments/assets/e2aeb891-cfe7-412b-a239-08d801f5eaaa)
+![image](https://github.com/user-attachments/assets/425ea7d6-548a-4f17-abdd-ba1cb4d047c6)
+![image](https://github.com/user-attachments/assets/94fb8bee-afb7-413f-8db1-1209d32ea1aa)
+![image](https://github.com/user-attachments/assets/91302634-a074-47e0-bed8-e60387fa3394)
+
 
 
 
